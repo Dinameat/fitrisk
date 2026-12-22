@@ -1,4 +1,4 @@
-# FitRisk (v0.5, educational concept demo)
+# FitRisk (v1.0.0a1 demo, educational concept)
 
 **An open, explainable fit-risk linter for apparel tech packs.** See `docs/POSITIONING.md`.
 
@@ -24,22 +24,60 @@ inputs, and how much of the evidence the rules could actually see.
 - No performance, accuracy, fit-improvement, or return-reduction claims are made. See
   `docs/LIMITATIONS.md`.
 
-## Quick start
+## 5-minute quick start (fictional data only)
+
+Needs Python 3.11 or newer. No dependencies beyond pytest.
 
 ```bash
-python -m fitrisk.cli data/synthetic_fit_specs.csv            # print review queue
-python -m fitrisk.cli data/synthetic_fit_specs.csv --md out.md --json out.json
-python -m fitrisk.cli data/synthetic_fit_specs.csv --config examples/brand_config.example.json --sensitivity
-# reviewer workflow: see docs/REVIEW_WORKFLOW.md
-python -m fitrisk.review status --queue examples/review_queue.json --log examples/example_decisions.jsonl
-# v0.5
-python -m fitrisk.importers --spec examples/techpack/spec_sheet.csv --measured examples/techpack/measured_sheet.csv \
-    --source-note "FICTIONAL - example" --out rows.csv
-python -m fitrisk.suppliers --rows data/synthetic_fit_specs.csv --samples examples/suppliers/samples.csv
-python -m fitrisk.cli data/synthetic_fit_specs.csv --plugin examples/plugins/spec_lint.py \
-    --config examples/plugins/lint_config.json
-pip install pytest && python -m pytest -q                   # 72 tests
+git clone https://github.com/Dinameat/fitrisk.git && cd fitrisk
+python -m pip install -e ".[test]"
 ```
+
+1. **See the review queue** for 12 fictional style/size rows:
+
+   ```bash
+   fitrisk data/synthetic_fit_specs.csv
+   ```
+
+   Each row gets a status (a review priority, never an approval), its drivers, any missing
+   or inconsistent inputs, and how much of the evidence the rules could see.
+
+2. **Open the read-only HTML view** with example reviewer decisions:
+
+   ```bash
+   fitrisk-html --queue examples/review_queue.json --log examples/example_decisions.jsonl --out queue.html
+   ```
+
+3. **Record a decision** (approval-like words are rejected by design):
+
+   ```bash
+   cp examples/example_decisions.jsonl my_log.jsonl
+   fitrisk-review record --queue examples/review_queue.json --log my_log.jsonl \
+       --row SYN-TEE-01/L --decision request_remeasure --reviewer "Demo Reviewer" \
+       --rationale "Chest 1.6 cm over spec; remeasure before deciding"
+   fitrisk-review status --queue examples/review_queue.json --log my_log.jsonl
+   ```
+
+4. **Try a brand config and the ±10% sensitivity report:**
+
+   ```bash
+   fitrisk data/synthetic_fit_specs.csv --config examples/brand_config.example.json --sensitivity
+   ```
+
+5. **Import a tech-pack size chart, compare suppliers, add a plugin rule:**
+
+   ```bash
+   fitrisk-import --spec examples/techpack/spec_sheet.csv --measured examples/techpack/measured_sheet.csv \
+       --source-note "FICTIONAL - example" --out rows.csv
+   fitrisk-suppliers --rows data/synthetic_fit_specs.csv --samples examples/suppliers/samples.csv
+   fitrisk data/synthetic_fit_specs.csv --plugin examples/plugins/spec_lint.py \
+       --config examples/plugins/lint_config.json
+   ```
+
+   Plugins run Python code. Only load files you trust.
+
+Run the tests with `python -m pytest -q`. The `python -m fitrisk.cli ...` form still works
+without installing.
 
 ## Layout
 

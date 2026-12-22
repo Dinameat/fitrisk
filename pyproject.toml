@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fitrisk"
+version = "1.0.0a1"
+description = "Explainable fit-risk review linter for apparel tech packs (synthetic demo; human review is the decision point)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+fitrisk = "fitrisk.cli:main"
+fitrisk-review = "fitrisk.review:main"
+fitrisk-import = "fitrisk.importers:main"
+fitrisk-suppliers = "fitrisk.suppliers:main"
+fitrisk-html = "fitrisk.html_view:main"
+
+[tool.setuptools]
+packages = ["fitrisk"]
