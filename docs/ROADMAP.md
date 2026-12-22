@@ -35,7 +35,7 @@ Status key: done, in progress, planned, gated.
 
 **Exit:** tests cover each category path; v0.1 output on the demo data is unchanged.
 
-## Phase 3: Explicit adjustments and brand config (in progress, v0.3)
+## Phase 3: Explicit adjustments and brand config (done, v0.3)
 **Goal:** make the remaining hidden judgment calls visible and configurable.
 - Fabric stretch and fit intent as documented, optional tolerance adjustments (off by default)
 - Per-brand config file (JSON) instead of code defaults, validated on load
@@ -44,7 +44,7 @@ Status key: done, in progress, planned, gated.
 
 **Exit:** two different configs on the same data give explainable, diffable results.
 
-## Phase 4: Reviewer workflow (planned, v0.4)
+## Phase 4: Reviewer workflow (in progress, v0.4)
 **Goal:** support the human decision without making it.
 - Record each reviewer's decision, rationale and timestamp beside the flag
   (accept flag, dismiss flag, request remeasure, request data)

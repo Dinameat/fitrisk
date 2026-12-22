@@ -1,4 +1,4 @@
-# FitRisk (v0.3, educational concept demo)
+# FitRisk (v0.4, educational concept demo)
 
 FitRisk is a narrowly scoped **B2B review assistant** for apparel product teams. It reads
 brand-authorized garment specifications and sample measurements, plus optional fit feedback
@@ -13,10 +13,11 @@ inputs, and how much of the evidence the rules could actually see.
 - See `docs/ROADMAP.md` for the phased plan and its gates.
 - Synthetic-only. The 12-row CSV in `data/` is fictional. Its `illustrative_label` column is
   illustrative, not expert-validated.
-- v0.3 is a transparent, rule-based baseline with category-specific points of measure,
+- v0.4 is a transparent, rule-based baseline with category-specific points of measure,
   optional documented tolerance adjustments, per-brand JSON configs, config fingerprints and a
-  threshold sensitivity report, in plain Python (no dependencies beyond pytest).
-- No model, UI, or database is implemented.
+  threshold sensitivity report, and a reviewer workflow (decisions with rationale in a
+  hash-chained audit log, plus a read-only HTML queue view), in plain Python (no dependencies beyond pytest).
+- No model or database is implemented. The only UI is a static, read-only HTML page.
 - No performance, accuracy, fit-improvement, or return-reduction claims are made. See
   `docs/LIMITATIONS.md`.
 
@@ -26,7 +27,9 @@ inputs, and how much of the evidence the rules could actually see.
 python -m fitrisk.cli data/synthetic_fit_specs.csv            # print review queue
 python -m fitrisk.cli data/synthetic_fit_specs.csv --md out.md --json out.json
 python -m fitrisk.cli data/synthetic_fit_specs.csv --config examples/brand_config.example.json --sensitivity
-pip install pytest && python -m pytest -q                   # 40 tests
+# reviewer workflow: see docs/REVIEW_WORKFLOW.md
+python -m fitrisk.review status --queue examples/review_queue.json --log examples/example_decisions.jsonl
+pip install pytest && python -m pytest -q                   # 56 tests
 ```
 
 ## Layout
@@ -38,6 +41,8 @@ fitrisk/data.py                schema + validation (rejects, never silently repa
 fitrisk/baseline.py            4 rules -> drivers, data issues, review-priority score, coverage
 fitrisk/config_io.py           brand JSON configs, validation, fingerprint
 fitrisk/sensitivity.py         ±10% threshold sensitivity
+fitrisk/review.py              record human decisions; append-only, hash-chained log
+fitrisk/html_view.py           static read-only HTML queue view
 fitrisk/report.py              markdown review queue
 fitrisk/cli.py                 command line entry point
 tests/                         behavioural tests for each rule and guardrail

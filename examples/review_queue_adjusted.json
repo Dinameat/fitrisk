@@ -1,6 +1,8 @@
 {
   "config_fingerprint": "5f7a09981165",
   "adjustments_enabled": true,
+  "input_file": "synthetic_fit_specs.csv",
+  "input_sha256": "2ce868c3b45b",
   "results": [
     {
       "key": "SYN-SWT-03/L",

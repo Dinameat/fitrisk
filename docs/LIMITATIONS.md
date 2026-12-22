@@ -26,6 +26,13 @@
 - Grading checks compare adjacent sizes only and assume `size_rank` is correct.
 - A single measured sample per size is assumed; sample-to-sample variation is not modelled.
 
+## Reviewer workflow limits (v0.4)
+
+- Reviewer names are typed in, not authenticated. There is no access control.
+- The hash-chained log is tamper-evident, not tamper-proof: someone with file access can rewrite
+  the whole chain. Real use needs signed or server-held records.
+- The log is a local file; concurrent writers are not supported.
+
 ## Data policy
 
 - The public demo uses only `data/synthetic_fit_specs.csv`, which is fictional.
