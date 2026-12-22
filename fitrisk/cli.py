@@ -3,8 +3,10 @@
          [--sensitivity] [--json out.json] [--md out.md]
 """
 import argparse
+import hashlib
 import json
 import sys
+from pathlib import Path
 
 from .baseline import assess
 from .config import DEFAULT_CONFIG
@@ -38,6 +40,8 @@ def main(argv=None):
         open(args.md, "w").write(md)
     if args.json:
         payload = {"config_fingerprint": fp, "adjustments_enabled": cfg.adjustments_enabled,
+                   "input_file": Path(args.csv).name,
+                   "input_sha256": hashlib.sha256(Path(args.csv).read_bytes()).hexdigest()[:12],
                    "results": [a.to_dict() for a in results]}
         if changes is not None:
             payload["sensitivity"] = changes
