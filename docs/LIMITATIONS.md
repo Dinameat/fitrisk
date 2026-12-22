@@ -16,7 +16,9 @@
   standard. The public demo data only covers tops.
 - Rule weights (2, 1.5, 0.5) and thresholds (0.8x tolerance, 0.5 cm grade, n >= 30, 30% skew,
   score 2.0) are hand-picked assumptions.
-- Fabric stretch and fit intent are loaded but not used by any rule yet.
+- Stretch and fit-intent adjustments (off by default) are simple multipliers chosen for
+  illustration; real fabric behaviour depends on construction, direction and recovery.
+- Sensitivity checks move one parameter at a time; combined shifts aren't explored.
 - Rules are independent and additive; interactions (e.g. stretch offsetting a tight chest) are
   ignored.
 - Feedback is reduced to too small / too large counts; it says nothing about which point of

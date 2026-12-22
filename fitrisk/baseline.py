@@ -16,7 +16,7 @@ WATCH = "signals_below_flag_threshold"
 NONE = "no_rule_triggered"  # deliberately not "approved" / "pass"
 
 
-INFO_ONLY = ("feedback check", "nothing (ignored)")
+INFO_ONLY = ("feedback check", "nothing (ignored)", "adjustment")
 
 
 @dataclass
@@ -69,17 +69,51 @@ def _check_pom(row, pom, cfg, drivers, issues):
         evaluable = False
     if not evaluable:
         return False
+    tol, note = effective_tolerance(row, pom, v["tol"], cfg, issues)
+    tol_txt = f"±{v['tol']:g} cm tolerance" if note is None else f"±{tol:.2f} cm adjusted tolerance ({note})"
     dev = v["measured"] - v["spec"]
-    ratio = abs(dev) / v["tol"]
+    ratio = abs(dev) / tol
     if ratio > 1:
         pts = cfg.out_of_tol_base_points + min(cfg.out_of_tol_extra_cap, ratio - 1)
         drivers.append(Driver("out_of_tolerance", pom, round(pts, 2),
                               f"measured {v['measured']} vs spec {v['spec']} ({dev:+.1f} cm) "
-                              f"exceeds ±{v['tol']} cm tolerance ({ratio:.1f}x)"))
+                              f"exceeds {tol_txt} ({ratio:.1f}x)"))
     elif ratio >= cfg.watch_ratio:
         drivers.append(Driver("near_tolerance_edge", pom, cfg.watch_points,
-                              f"measured {dev:+.1f} cm from spec, {ratio:.0%} of ±{v['tol']} cm tolerance"))
+                              f"measured {dev:+.1f} cm from spec, {ratio:.0%} of {tol_txt}"))
     return True
+
+
+def effective_tolerance(row, pom, tol, cfg, issues):
+    """Return (tolerance used, explanation or None). Unchanged unless adjustments are enabled."""
+    if not cfg.adjustments_enabled:
+        return tol, None
+    factor, parts = 1.0, []
+    if pom in cfg.stretch_poms:
+        if row.fabric_stretch_pct is None:
+            _once(issues, DataIssue("fabric_stretch_pct", "missing; stretch adjustment not applied", "adjustment"))
+        elif row.fabric_stretch_pct < 0:
+            _once(issues, DataIssue("fabric_stretch_pct", "negative; stretch adjustment not applied", "adjustment"))
+        elif row.fabric_stretch_pct > 0:
+            s = min(row.fabric_stretch_pct, cfg.stretch_cap_pct)
+            f = 1 + cfg.stretch_tol_factor * s / 100
+            factor *= f
+            parts.append(f"stretch {row.fabric_stretch_pct:g}% x{f:.2f}")
+    m = cfg.fit_intent_tol_multiplier.get(row.fit_intent)
+    if m is None:
+        _once(issues, DataIssue("fit_intent", f"'{row.fit_intent}' has no configured multiplier; not applied",
+                                "adjustment"))
+    elif m != 1.0:
+        factor *= m
+        parts.append(f"{row.fit_intent} fit x{m:g}")
+    if not parts:
+        return tol, None
+    return tol * factor, f"{tol:g} cm base, " + ", ".join(parts)
+
+
+def _once(issues, issue):
+    if not any(i.field == issue.field and i.issue == issue.issue for i in issues):
+        issues.append(issue)
 
 
 def _check_grading(rows_by_style, cfg, out_drivers, out_issues):

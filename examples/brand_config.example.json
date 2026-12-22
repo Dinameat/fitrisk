@@ -1,0 +1,14 @@
+{
+  "_comment": "FICTIONAL example brand config. Every value is an assumption, not a calibrated setting.",
+  "adjustments_enabled": true,
+  "stretch_tol_factor": 2.0,
+  "stretch_cap_pct": 20,
+  "fit_intent_tol_multiplier": {"slim": 0.9, "regular": 1.0, "relaxed": 1.1},
+  "flag_threshold": 2.0,
+  "category_poms": {
+    "knit_top": ["chest", "length", "sleeve"],
+    "woven_top": ["chest", "length", "sleeve"],
+    "bottom": ["waist", "hip", "inseam"],
+    "dress": ["chest", "waist", "length"]
+  }
+}
