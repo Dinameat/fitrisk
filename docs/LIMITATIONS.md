@@ -1,0 +1,34 @@
+# Limitations and assumptions
+
+## What this demo is not
+
+- Not validated. No representative, licensed or permissioned data has been used, and no
+  evaluation has been run. No accuracy, performance, fit-improvement, or return-reduction claim
+  can be made, and none is.
+- Not a probability. Scores order a review queue; they are not calibrated.
+- Not an approval. `no_rule_triggered` means only that these four rules did not fire on the
+  inputs given.
+- Not virtual try-on, consumer size advice, automatic pattern correction, or production sign-off.
+
+## Known limitations of the baseline
+
+- Only three tops-oriented points of measure. Bottoms, dresses, and other categories need their
+  own POMs.
+- Rule weights (2, 1.5, 0.5) and thresholds (0.8x tolerance, 0.5 cm grade, n >= 30, 30% skew,
+  score 2.0) are hand-picked assumptions.
+- Fabric stretch and fit intent are loaded but not used by any rule yet.
+- Rules are independent and additive; interactions (e.g. stretch offsetting a tight chest) are
+  ignored.
+- Feedback is reduced to too small / too large counts; it says nothing about which point of
+  measure caused the issue, and survey wording, sample bias, and timing are unknown.
+- Grading checks compare adjacent sizes only and assume `size_rank` is correct.
+- A single measured sample per size is assumed; sample-to-sample variation is not modelled.
+
+## Data policy
+
+- The public demo uses only `data/synthetic_fit_specs.csv`, which is fictional.
+- `illustrative_label` values are illustrative and must not be used as ground truth.
+- Publicly downloadable third-party datasets are **not** authorized FitRisk inputs, even for
+  testing, unless a brand authorizes and licenses them in writing.
+- Real inputs require brand authorization for specs and measurements, and documented lawful
+  collection and permission for any fit feedback.

@@ -1,0 +1,48 @@
+# Baseline method (v0.1)
+
+The baseline is four deterministic rules. Each rule that fires adds points and a plain-language
+driver. All parameters live in `fitrisk/config.py` and are **assumptions**, not calibrated values.
+
+| Rule | Fires when | Points (default) |
+|---|---|---|
+| Out of tolerance | `|measured - spec| / tolerance > 1` | 2 + min(2, ratio - 1) |
+| Near tolerance edge | ratio between 0.8 and 1.0 | 0.5 |
+| Spec grade inconsistent | spec step from previous size differs from declared grade by > 0.5 cm | 1.5 |
+| Measured grade non-monotonic | measured value is not larger than the previous size's | 1.5 |
+| Feedback skew | permission is `yes`, n >= 30, counts consistent, and >= 30% say too small or too large | 1.5 |
+
+Checked points of measure: chest (half width), body length, sleeve length.
+
+## Statuses
+
+| Status | Meaning |
+|---|---|
+| `flag_for_human_review` | score >= 2.0 |
+| `data_incomplete_review_inputs` | below 2.0 and a measurement or grading input is missing or invalid |
+| `signals_below_flag_threshold` | some driver fired, but below 2.0 |
+| `no_rule_triggered` | nothing fired **with the data provided**. This is not an approval |
+
+## Score
+
+The score is **review-priority points**: a unitless sum used only to order the queue. It is not a
+probability, a likelihood of returns, or a quality grade. Two rows with the same score are not
+equally risky in any measured sense.
+
+## Evidence coverage (the "confidence" label)
+
+Coverage describes **how much of the input the rules could evaluate**, not how likely a flag is to
+be right:
+
+- `higher`: all measurement checks and permissioned feedback evaluable
+- `medium`: all measurement checks evaluable, no usable feedback
+- `low`: one point of measure or another required input missing
+- `very low`: two or more points of measure missing
+
+## Data handling rules
+
+- Missing values are reported, never imputed.
+- Feedback with permission `no` or `unknown` is excluded and the exclusion is reported.
+- Feedback with impossible counts (too_small + too_large > n) is excluded and reported.
+- Feedback with n < 30 is reported but not scored.
+- Malformed input (missing columns, non-numeric values, bad permission values, duplicate
+  style/size) is rejected outright.
