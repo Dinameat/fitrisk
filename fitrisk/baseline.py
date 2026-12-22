@@ -16,6 +16,9 @@ WATCH = "signals_below_flag_threshold"
 NONE = "no_rule_triggered"  # deliberately not "approved" / "pass"
 
 
+INFO_ONLY = ("feedback check", "nothing (ignored)")
+
+
 @dataclass
 class Driver:
     rule: str
@@ -52,6 +55,9 @@ class Assessment:
 
 
 def _check_pom(row, pom, cfg, drivers, issues):
+    if pom not in row.pom:
+        issues.append(DataIssue(f"{pom}_*", "point of measure not provided in input file", "tolerance check"))
+        return False
     v = row.pom[pom]
     evaluable = True
     for fld in ("spec", "measured", "tol"):
@@ -80,13 +86,20 @@ def _check_grading(rows_by_style, cfg, out_drivers, out_issues):
     """Rules 2 and 3 compare each size with the next smaller size of the same style."""
     for style, rows in rows_by_style.items():
         rows = sorted(rows, key=lambda r: r.size_rank)
+        categories = {r.category for r in rows}
+        if len(categories) != 1:
+            for r in rows:
+                out_issues[r.key].append(DataIssue("category", f"style has mixed categories {sorted(categories)}",
+                                                   "grading checks"))
+            continue
+        style_poms = [p for p in (cfg.poms_for(rows[0].category) or ()) if p in rows[0].pom]
         ranks = [r.size_rank for r in rows]
         if len(set(ranks)) != len(ranks):
             for r in rows:
                 out_issues[r.key].append(DataIssue("size_rank", "duplicate size_rank in style", "grading checks"))
             continue
         for prev, cur in zip(rows, rows[1:]):
-            for pom in cfg.poms:
+            for pom in style_poms:
                 p, c = prev.pom[pom], cur.pom[pom]
                 # Rule 2: spec grading vs declared grade
                 if p["spec"] is not None and c["spec"] is not None:
@@ -134,8 +147,10 @@ def _check_feedback(row, cfg, drivers, issues):
 def _confidence(pom_evaluable, n_poms, issues, feedback_used):
     """Evidence-coverage label. Says how much of the input the rules could see,
     not how likely the flag is to be right."""
+    if n_poms == 0:
+        return "very low", "no measurement set is configured for this category"
     missing_poms = n_poms - pom_evaluable
-    blocking = [i for i in issues if i.blocks != "feedback check"]
+    blocking = [i for i in issues if i.blocks not in INFO_ONLY]
     other = [i for i in blocking if i.blocks != "tolerance check"]
     if missing_poms == 0 and not blocking and feedback_used:
         return "higher", "all measurement checks and permissioned feedback were evaluable"
@@ -160,11 +175,22 @@ def assess(rows, cfg: BaselineConfig = DEFAULT_CONFIG):
     results = []
     for r in rows:
         d, iss = drivers[r.key], issues[r.key]
-        evaluable = sum(_check_pom(r, p, cfg, d, iss) for p in cfg.poms)
+        poms = cfg.poms_for(r.category)
+        if poms is None:
+            iss.append(DataIssue("category", f"unknown category '{r.category}'; no measurement set configured",
+                                 "all measurement checks"))
+            poms = ()
+        else:
+            ignored = [p for p in r.pom if p not in poms
+                       and any(v is not None for v in r.pom[p].values())]
+            for p in ignored:
+                iss.append(DataIssue(f"{p}_*", f"values present but '{p}' is not checked for {r.category}",
+                                     "nothing (ignored)"))
+        evaluable = sum(_check_pom(r, p, cfg, d, iss) for p in poms)
         fb_used = _check_feedback(r, cfg, d, iss)
         score = round(sum(x.points for x in d), 2)
-        conf, reason = _confidence(evaluable, len(cfg.poms), iss, fb_used)
-        blocking = any(i.blocks != "feedback check" for i in iss)
+        conf, reason = _confidence(evaluable, len(poms), iss, fb_used)
+        blocking = any(i.blocks not in INFO_ONLY for i in iss)
         if score >= cfg.flag_threshold:
             status = FLAG
         elif blocking:

@@ -1,19 +1,24 @@
-"""Loading and schema validation for FitRisk input rows."""
+"""Loading and schema validation for FitRisk input rows.
+
+v0.2: points of measure are discovered from the header. Any column named
+`{pom}_spec_cm` declares a POM, and that POM must then also have
+`{pom}_measured_cm`, `{pom}_tol_cm` and `{pom}_grade_cm`. Which POMs a row is
+checked on is decided by its category (see config.CATEGORY_POMS).
+"""
 import csv
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
-from .config import POINTS_OF_MEASURE
-
-REQUIRED_COLUMNS = (
-    ["style_id", "style_name", "category", "fit_intent", "size", "size_rank", "fabric_stretch_pct"]
-    + [f"{p}_{k}" for p in POINTS_OF_MEASURE for k in ("spec_cm", "measured_cm", "tol_cm", "grade_cm")]
-    + ["feedback_n", "feedback_too_small", "feedback_too_large", "feedback_permission",
-       "illustrative_label", "source_note"]
-)
-
+BASE_COLUMNS = [
+    "style_id", "style_name", "category", "fit_intent", "size", "size_rank", "fabric_stretch_pct",
+    "feedback_n", "feedback_too_small", "feedback_too_large", "feedback_permission",
+    "illustrative_label", "source_note",
+]
+POM_SUFFIXES = ("spec_cm", "measured_cm", "tol_cm", "grade_cm")
 PERMISSION_VALUES = {"yes", "no", "unknown"}
+_POM_RE = re.compile(r"^([a-z][a-z0-9]*)_spec_cm$")
 
 
 class SchemaError(ValueError):
@@ -52,16 +57,27 @@ class Row:
         return f"{self.style_id}/{self.size}"
 
 
-def parse_row(raw: dict, line_no: int) -> Row:
+def discover_poms(fieldnames) -> tuple:
+    poms = tuple(m.group(1) for f in fieldnames for m in [_POM_RE.match(f)] if m)
+    if not poms:
+        raise SchemaError("no point-of-measure columns (expected e.g. chest_spec_cm)")
+    return poms
+
+
+def required_columns(poms) -> list:
+    return BASE_COLUMNS + [f"{p}_{s}" for p in poms for s in POM_SUFFIXES]
+
+
+def parse_row(raw: dict, line_no: int, poms) -> Row:
     try:
-        poms = {
+        pom_values = {
             p: {
                 "spec": _num(raw[f"{p}_spec_cm"]),
                 "measured": _num(raw[f"{p}_measured_cm"]),
                 "tol": _num(raw[f"{p}_tol_cm"]),
                 "grade": _num(raw[f"{p}_grade_cm"]),
             }
-            for p in POINTS_OF_MEASURE
+            for p in poms
         }
         perm = (raw["feedback_permission"] or "unknown").strip().lower()
         if perm not in PERMISSION_VALUES:
@@ -74,7 +90,7 @@ def parse_row(raw: dict, line_no: int) -> Row:
             size=raw["size"].strip(),
             size_rank=int(raw["size_rank"]),
             fabric_stretch_pct=_num(raw["fabric_stretch_pct"]),
-            pom=poms,
+            pom=pom_values,
             feedback_n=_num(raw["feedback_n"]),
             feedback_too_small=_num(raw["feedback_too_small"]),
             feedback_too_large=_num(raw["feedback_too_large"]),
@@ -90,10 +106,12 @@ def load_csv(path) -> list:
     path = Path(path)
     with path.open(newline="", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
-        missing = [c for c in REQUIRED_COLUMNS if c not in (reader.fieldnames or [])]
+        fieldnames = reader.fieldnames or []
+        poms = discover_poms(fieldnames)
+        missing = [c for c in required_columns(poms) if c not in fieldnames]
         if missing:
             raise SchemaError(f"missing columns: {missing}")
-        rows = [parse_row(r, i + 2) for i, r in enumerate(reader)]
+        rows = [parse_row(r, i + 2, poms) for i, r in enumerate(reader)]
     keys = [r.key for r in rows]
     dupes = sorted({k for k in keys if keys.count(k) > 1})
     if dupes:

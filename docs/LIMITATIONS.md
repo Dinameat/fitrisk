@@ -12,8 +12,8 @@
 
 ## Known limitations of the baseline
 
-- Only three tops-oriented points of measure. Bottoms, dresses, and other categories need their
-  own POMs.
+- Category measurement sets (tops, bottoms, dresses) are illustrative defaults, not an industry
+  standard. The public demo data only covers tops.
 - Rule weights (2, 1.5, 0.5) and thresholds (0.8x tolerance, 0.5 cm grade, n >= 30, 30% skew,
   score 2.0) are hand-picked assumptions.
 - Fabric stretch and fit intent are loaded but not used by any rule yet.
