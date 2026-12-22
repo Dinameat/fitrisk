@@ -4,7 +4,7 @@
 > not probabilities, and nothing here is an approval. A person decides every row.
 
 
-Config fingerprint `0a1729fb8688`; tolerance adjustments off.
+Config fingerprint `e06e1a232f3a`; tolerance adjustments off.
 
 | Row | Status | Score | Evidence coverage |
 |---|---|---|---|

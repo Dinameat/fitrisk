@@ -1,0 +1,13 @@
+style_id,size,pom,supplier,sample_id,measured_cm
+SYN-TEE-01,M,chest,Fictional Factory A,A1,51.2
+SYN-TEE-01,M,chest,Fictional Factory A,A2,50.8
+SYN-TEE-01,M,chest,Fictional Factory A,A3,51.1
+SYN-TEE-01,M,chest,Fictional Factory B,B1,51.7
+SYN-TEE-01,M,chest,Fictional Factory B,B2,51.8
+SYN-TEE-01,M,chest,Fictional Factory B,B3,52.2
+SYN-TEE-01,M,length,Fictional Factory A,A1,72.3
+SYN-TEE-01,M,length,Fictional Factory A,A2,71.8
+SYN-TEE-01,M,length,Fictional Factory B,B1,71.9
+SYN-TEE-01,M,length,Fictional Factory B,B2,72.1
+SYN-TEE-01,M,length,Fictional Factory B,B3,71.7
+SYN-OVR-02,M,sleeve,Fictional Factory C,C1,63.4

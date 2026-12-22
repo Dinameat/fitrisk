@@ -1,0 +1,4 @@
+{
+  "_comment": "FICTIONAL example: turns on the spec_lint plugin rule. Load the plugin file with --plugin first.",
+  "extra_rules": ["sizes_can_overlap"]
+}

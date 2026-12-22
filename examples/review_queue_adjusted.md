@@ -4,7 +4,7 @@
 > not probabilities, and nothing here is an approval. A person decides every row.
 
 
-Config fingerprint `5f7a09981165`; tolerance adjustments ON (stretch and fit intent; shown in each driver).
+Config fingerprint `8eaa6e77752b`; tolerance adjustments ON (stretch and fit intent; shown in each driver).
 
 | Row | Status | Score | Evidence coverage |
 |---|---|---|---|

@@ -9,6 +9,7 @@ from dataclasses import asdict, fields, replace
 from pathlib import Path
 
 from .config import DEFAULT_CONFIG, BaselineConfig
+from .rules import RuleError, get_rule, rule_source
 
 
 class ConfigError(ValueError):
@@ -49,6 +50,11 @@ def _validate(cfg: BaselineConfig):
     for intent, m in cfg.fit_intent_tol_multiplier.items():
         if isinstance(m, bool) or not isinstance(m, (int, float)) or not 0.5 <= m <= 2:
             raise ConfigError(f"fit_intent_tol_multiplier[{intent!r}] must be between 0.5 and 2")
+    for name in cfg.extra_rules:
+        try:
+            get_rule(name)
+        except RuleError as exc:
+            raise ConfigError(str(exc)) from exc
     if set(cfg.allowed_permissions) - {"yes"}:
         raise ConfigError("allowed_permissions may only contain 'yes': unpermissioned feedback is never used")
     return cfg
@@ -69,7 +75,7 @@ def load_config(path) -> BaselineConfig:
     for key in ("category_poms",):
         if key in data and isinstance(data[key], dict):
             data[key] = {k: tuple(v) for k, v in data[key].items()}
-    for key in ("stretch_poms", "allowed_permissions"):
+    for key in ("stretch_poms", "allowed_permissions", "extra_rules"):
         if key in data and isinstance(data[key], list):
             data[key] = tuple(data[key])
     return _validate(replace(DEFAULT_CONFIG, **data))
@@ -77,5 +83,7 @@ def load_config(path) -> BaselineConfig:
 
 def fingerprint(cfg: BaselineConfig) -> str:
     """Short, stable hash of every parameter. Same fingerprint = same rules."""
-    canon = json.dumps(asdict(cfg), sort_keys=True, default=list)
+    payload = asdict(cfg)
+    payload["_extra_rule_sources"] = {n: rule_source(n) for n in cfg.extra_rules}
+    canon = json.dumps(payload, sort_keys=True, default=list)
     return hashlib.sha256(canon.encode()).hexdigest()[:12]

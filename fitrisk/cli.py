@@ -13,6 +13,7 @@ from .config import DEFAULT_CONFIG
 from .config_io import ConfigError, fingerprint, load_config
 from .data import SchemaError, load_csv
 from .report import to_markdown
+from .rules import RuleError, load_plugin
 from .sensitivity import sensitivity, to_markdown as sens_markdown
 
 
@@ -20,14 +21,18 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="FitRisk synthetic-demo review queue")
     ap.add_argument("csv")
     ap.add_argument("--config", help="per-brand JSON config (see examples/brand_config.example.json)")
+    ap.add_argument("--plugin", action="append", default=[],
+                    help="Python file registering extra rules (runs its code; only load files you trust)")
     ap.add_argument("--sensitivity", action="store_true", help="add a ±10%% threshold sensitivity section")
     ap.add_argument("--json")
     ap.add_argument("--md")
     args = ap.parse_args(argv)
     try:
+        for plugin in args.plugin:
+            load_plugin(plugin)
         cfg = load_config(args.config) if args.config else DEFAULT_CONFIG
         rows = load_csv(args.csv)
-    except (SchemaError, ConfigError) as exc:
+    except (SchemaError, ConfigError, RuleError) as exc:
         print(f"Input rejected: {exc}", file=sys.stderr)
         return 2
     results = assess(rows, cfg)

@@ -33,6 +33,14 @@
   the whole chain. Real use needs signed or server-held records.
 - The log is a local file; concurrent writers are not supported.
 
+## v0.5 feature limits
+
+- The importer reads one generic size-chart layout. It is not a CLO, Browzwear or PLM adapter.
+- The POM alias table is a small illustrative list; unmatched descriptions are skipped.
+- Supplier bias uses a simple same-direction rule (n >= 3, mean >= 50% of tolerance). It doesn't
+  model measurement error between people or tools, and it never rates a supplier.
+- Plugin files run Python code. Only load plugins you wrote or reviewed.
+
 ## Data policy
 
 - The public demo uses only `data/synthetic_fit_specs.csv`, which is fictional.
