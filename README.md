@@ -1,4 +1,4 @@
-# FitRisk (v0.1, educational concept demo)
+# FitRisk (v0.2, educational concept demo)
 
 FitRisk is a narrowly scoped **B2B review assistant** for apparel product teams. It reads
 brand-authorized garment specifications and sample measurements, plus optional fit feedback
@@ -10,9 +10,10 @@ inputs, and how much of the evidence the rules could actually see.
 
 ## Status
 
+- See `docs/ROADMAP.md` for the phased plan and its gates.
 - Synthetic-only. The 12-row CSV in `data/` is fictional. Its `illustrative_label` column is
   illustrative, not expert-validated.
-- v0.1 is a transparent, rule-based baseline in plain Python (no dependencies beyond pytest).
+- v0.2 is a transparent, rule-based baseline with category-specific points of measure, in plain Python (no dependencies beyond pytest).
 - No model, UI, or database is implemented.
 - No performance, accuracy, fit-improvement, or return-reduction claims are made. See
   `docs/LIMITATIONS.md`.
@@ -22,7 +23,7 @@ inputs, and how much of the evidence the rules could actually see.
 ```bash
 python -m fitrisk.cli data/synthetic_fit_specs.csv            # print review queue
 python -m fitrisk.cli data/synthetic_fit_specs.csv --md out.md --json out.json
-pip install pytest && python -m pytest -q                   # 16 tests
+pip install pytest && python -m pytest -q                   # 24 tests
 ```
 
 ## Layout
@@ -36,7 +37,7 @@ fitrisk/report.py              markdown review queue
 fitrisk/cli.py                 command line entry point
 tests/                         behavioural tests for each rule and guardrail
 examples/                      generated review queue from the synthetic data
-docs/                          scope, method, data schema, limitations, roadmap
+docs/                          scope, method, data schema, limitations, phased roadmap
 ```
 
 ## Out of scope (by design)

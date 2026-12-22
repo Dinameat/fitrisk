@@ -7,7 +7,7 @@
 | size | text | e.g. S, M, L, XL |
 | size_rank | int | order within a style; must be unique per style |
 | fabric_stretch_pct | number | loaded, not yet used |
-| `{pom}_spec_cm` | number | brand spec, pom in chest, length, sleeve |
+| `{pom}_spec_cm` | number | brand spec. Any `{pom}_spec_cm` column declares a point of measure, which must also have the three columns below |
 | `{pom}_measured_cm` | number | measured sample |
 | `{pom}_tol_cm` | number > 0 | brand tolerance (±) |
 | `{pom}_grade_cm` | number | declared increment from previous size; blank for smallest |
@@ -17,3 +17,5 @@
 | source_note | text | demo rows must say FICTIONAL |
 
 Blank cells mean missing and are reported, not filled.
+
+Which points of measure a row is checked on depends on its `category` (see METHOD.md).

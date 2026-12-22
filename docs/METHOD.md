@@ -1,4 +1,4 @@
-# Baseline method (v0.1)
+# Baseline method (v0.2)
 
 The baseline is four deterministic rules. Each rule that fires adds points and a plain-language
 driver. All parameters live in `fitrisk/config.py` and are **assumptions**, not calibrated values.
@@ -11,7 +11,18 @@ driver. All parameters live in `fitrisk/config.py` and are **assumptions**, not 
 | Measured grade non-monotonic | measured value is not larger than the previous size's | 1.5 |
 | Feedback skew | permission is `yes`, n >= 30, counts consistent, and >= 30% say too small or too large | 1.5 |
 
-Checked points of measure: chest (half width), body length, sleeve length.
+## Points of measure by category (v0.2)
+
+| Category | Points of measure checked |
+|---|---|
+| knit_top, woven_top | chest, length, sleeve |
+| bottom | waist, hip, inseam |
+| dress | chest, waist, length |
+
+These sets are illustrative defaults in `config.CATEGORY_POMS`; a brand replaces them with its
+own measurement manual. An unknown category, a style with mixed categories, or a required
+measurement missing from the file is reported as a data issue. Values for a measurement the
+category doesn't use are reported and ignored.
 
 ## Statuses
 

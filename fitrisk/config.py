@@ -6,13 +6,23 @@ them in one place, and the tests document how each one behaves.
 """
 from dataclasses import dataclass, field
 
-POINTS_OF_MEASURE = ("chest", "length", "sleeve")
+# Points of measure (POMs) checked for each garment category, in centimetres.
+# These sets are illustrative starting points, not an industry standard; a brand
+# replaces them with its own measurement manual.
+CATEGORY_POMS = {
+    "knit_top": ("chest", "length", "sleeve"),
+    "woven_top": ("chest", "length", "sleeve"),
+    "bottom": ("waist", "hip", "inseam"),
+    "dress": ("chest", "waist", "length"),
+}
+
+# Kept for backward compatibility with v0.1 imports.
+POINTS_OF_MEASURE = CATEGORY_POMS["knit_top"]
 
 
 @dataclass(frozen=True)
 class BaselineConfig:
-    # Points of measure (POMs) the baseline checks. Values are in centimetres.
-    poms: tuple = POINTS_OF_MEASURE
+    category_poms: dict = field(default_factory=lambda: dict(CATEGORY_POMS))
 
     # Rule 1: measured vs spec, scaled by the brand's own tolerance.
     # ratio = |measured - spec| / tolerance
@@ -39,6 +49,9 @@ class BaselineConfig:
     flag_threshold: float = 2.0
 
     allowed_permissions: tuple = field(default=("yes",))
+
+    def poms_for(self, category):
+        return self.category_poms.get(category)
 
 
 DEFAULT_CONFIG = BaselineConfig()
