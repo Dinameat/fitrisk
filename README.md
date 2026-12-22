@@ -47,7 +47,8 @@ fitrisk/report.py              markdown review queue
 fitrisk/cli.py                 command line entry point
 tests/                         behavioural tests for each rule and guardrail
 examples/                      generated review queue from the synthetic data
-docs/                          scope, method, data schema, limitations, phased roadmap
+docs/                          scope, method, schema, limitations, roadmap, review workflow,
+                               data intake checklist, agreement template, evaluation protocol
 ```
 
 ## Out of scope (by design)

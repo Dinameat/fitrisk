@@ -44,7 +44,7 @@ Status key: done, in progress, planned, gated.
 
 **Exit:** two different configs on the same data give explainable, diffable results.
 
-## Phase 4: Reviewer workflow (in progress, v0.4)
+## Phase 4: Reviewer workflow (done, v0.4)
 **Goal:** support the human decision without making it.
 - Record each reviewer's decision, rationale and timestamp beside the flag
   (accept flag, dismiss flag, request remeasure, request data)
@@ -54,7 +54,7 @@ Status key: done, in progress, planned, gated.
 
 **Exit:** a reviewer can work the full synthetic queue and every decision is attributable.
 
-## Phase 5: Data governance readiness (gated)
+## Phase 5: Data governance readiness (gated; drafts ready)
 **Goal:** be able to accept real data responsibly before touching any.
 - Data intake checklist: brand authorization for specs and measurements, documented lawful
   collection and permission for feedback, retention and deletion rules
@@ -62,14 +62,17 @@ Status key: done, in progress, planned, gated.
 - Privacy review: feedback stays aggregated; no consumer-level data
 - Publicly downloadable third-party datasets remain excluded
 
+Drafts: `docs/DATA_INTAKE_CHECKLIST.md`, `docs/DATA_AGREEMENT_TEMPLATE.md` (needs counsel review).
+
 **Gate:** signed data agreement with at least one brand partner.
 
-## Phase 6: Pilot and evaluation design (gated)
+## Phase 6: Pilot and evaluation design (gated; draft protocol ready)
 **Goal:** find out whether the baseline is useful, with honest measurement.
 - Written evaluation protocol before seeing results (metrics, sample, comparison)
 - Expert reviewers label a representative, permissioned sample independently
 - Measure agreement, missed issues and reviewer time; report uncertainty and failure cases
 - Publish a model/method card with what was and wasn't shown
+- Draft: `docs/EVALUATION_PROTOCOL.md` (freeze before any results are seen)
 
 **Gate:** evaluation results reviewed. Only then may any performance claim be made, scoped
 exactly to what was measured.
