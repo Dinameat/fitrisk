@@ -1,4 +1,4 @@
-# Baseline method (v0.2)
+# Baseline method (v0.3)
 
 The baseline is four deterministic rules. Each rule that fires adds points and a plain-language
 driver. All parameters live in `fitrisk/config.py` and are **assumptions**, not calibrated values.
@@ -57,3 +57,38 @@ be right:
 - Feedback with n < 30 is reported but not scored.
 - Malformed input (missing columns, non-numeric values, bad permission values, duplicate
   style/size) is rejected outright.
+
+## Optional tolerance adjustments (v0.3, off by default)
+
+Turned on with `"adjustments_enabled": true` in a brand config. When on, the tolerance used by
+the tolerance rules becomes:
+
+```
+effective_tol = tol
+              x (1 + stretch_tol_factor x min(stretch_pct, stretch_cap_pct) / 100)   # chest, waist, hip only
+              x fit_intent_tol_multiplier[fit_intent]                                 # slim 0.9, regular 1.0, relaxed 1.1
+```
+
+- Every adjusted driver prints the base tolerance, each factor and the result.
+- Missing or negative stretch, or a fit intent with no multiplier, is reported and that factor is
+  skipped. Nothing is guessed.
+- The factors are assumptions for discussion, not garment engineering guidance.
+
+## Brand config files (v0.3)
+
+`python -m fitrisk.cli data.csv --config brand.json`. Any `BaselineConfig` field can be set;
+keys starting with `_` are comments. Unknown keys, wrong types and out-of-range values are
+rejected. A config can never allow feedback whose permission isn't `yes`.
+See `examples/brand_config.example.json`.
+
+## Reproducibility
+
+Every report prints a 12-character config fingerprint (SHA-256 of all parameters). Same
+fingerprint and same input file means the same output.
+
+## Sensitivity (v0.3)
+
+`--sensitivity` moves each of `watch_ratio`, `grade_abs_tol_cm`, `feedback_min_n`,
+`feedback_skew_share` and `flag_threshold` by ±10%, one at a time, and lists every row whose
+status changes. It shows which flags hinge on a hand-picked number. It doesn't show which number
+is right.

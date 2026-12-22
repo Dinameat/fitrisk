@@ -26,7 +26,7 @@ Status key: done, in progress, planned, gated.
 
 **Exit:** every output can be traced to an input value and a rule parameter.
 
-## Phase 2: Category-specific measurement (in progress, v0.2)
+## Phase 2: Category-specific measurement (done, v0.2)
 **Goal:** the baseline checks the right measurements for each garment type.
 - Points of measure discovered from the file; per-category sets (tops, bottoms, dresses)
 - Unknown categories, missing measurement columns and mixed-category styles reported as data issues
@@ -35,10 +35,10 @@ Status key: done, in progress, planned, gated.
 
 **Exit:** tests cover each category path; v0.1 output on the demo data is unchanged.
 
-## Phase 3: Explicit adjustments and brand config (planned, v0.3)
+## Phase 3: Explicit adjustments and brand config (in progress, v0.3)
 **Goal:** make the remaining hidden judgment calls visible and configurable.
 - Fabric stretch and fit intent as documented, optional tolerance adjustments (off by default)
-- Per-brand config file (YAML/JSON) instead of code defaults, validated on load
+- Per-brand config file (JSON) instead of code defaults, validated on load
 - Config fingerprint printed in every report so results are reproducible
 - Sensitivity report: which flags change if a threshold moves by ±10%
 

@@ -4,6 +4,8 @@
 > not probabilities, and nothing here is an approval. A person decides every row.
 
 
+Config fingerprint `0a1729fb8688`; tolerance adjustments off.
+
 | Row | Status | Score | Evidence coverage |
 |---|---|---|---|
 | SYN-SWT-03/L | Flag for human review | 4.6 | higher |
@@ -24,7 +26,7 @@ Score 4.6 (points, not a probability). Evidence coverage: **higher**, all measur
 
 Drivers:
 - `measured_grade_nonmonotonic` [length] +1.5: measured 67.9 cm is not larger than M (68.4 cm)
-- `out_of_tolerance` [length] +3.1: measured 67.9 vs spec 70.0 (-2.1 cm) exceeds ±1.0 cm tolerance (2.1x)
+- `out_of_tolerance` [length] +3.1: measured 67.9 vs spec 70.0 (-2.1 cm) exceeds ±1 cm tolerance (2.1x)
 
 Illustrative label (not expert-validated): review
 
@@ -32,7 +34,7 @@ Illustrative label (not expert-validated): review
 Score 4.1 (points, not a probability). Evidence coverage: **higher**, all measurement checks and permissioned feedback were evaluable.
 
 Drivers:
-- `out_of_tolerance` [chest] +2.6: measured 55.6 vs spec 54.0 (+1.6 cm) exceeds ±1.0 cm tolerance (1.6x)
+- `out_of_tolerance` [chest] +2.6: measured 55.6 vs spec 54.0 (+1.6 cm) exceeds ±1 cm tolerance (1.6x)
 - `feedback_skew` [overall] +1.5: 19 of 48 permissioned responses (40%) say too large
 
 Illustrative label (not expert-validated): review
@@ -41,7 +43,7 @@ Illustrative label (not expert-validated): review
 Score 2.8 (points, not a probability). Evidence coverage: **medium**, all measurement checks evaluable; no usable feedback.
 
 Drivers:
-- `out_of_tolerance` [length] +2.8: measured 81.8 vs spec 80.0 (+1.8 cm) exceeds ±1.0 cm tolerance (1.8x)
+- `out_of_tolerance` [length] +2.8: measured 81.8 vs spec 80.0 (+1.8 cm) exceeds ±1 cm tolerance (1.8x)
 
 Missing or inconsistent data:
 - feedback_permission: 'unknown': feedback excluded (blocks feedback check)
@@ -131,3 +133,12 @@ Missing or inconsistent data:
 - feedback_n: only 12 responses (< 30); not scored (blocks feedback check)
 
 Illustrative label (not expert-validated): no_concern
+
+
+## Sensitivity (each parameter moved ±10%, one at a time)
+
+| Parameter | Value | Row | Status change |
+|---|---|---|---|
+| feedback_min_n | 30 → 33 | SYN-SWT-03/S | signals_below_flag_threshold → no_rule_triggered |
+
+Rows listed here sit close to a hand-picked threshold; weigh them with extra care.

@@ -50,6 +50,18 @@ class BaselineConfig:
 
     allowed_permissions: tuple = field(default=("yes",))
 
+    # v0.3 optional tolerance adjustments. OFF by default. When on, each
+    # adjustment is shown next to the driver it changed. Both are assumptions.
+    adjustments_enabled: bool = False
+    # Circumference POMs get extra tolerance for stretch fabric:
+    # effective_tol = tol * (1 + stretch_tol_factor * min(stretch_pct, stretch_cap_pct) / 100)
+    stretch_poms: tuple = ("chest", "waist", "hip")
+    stretch_tol_factor: float = 2.0
+    stretch_cap_pct: float = 20.0
+    # Fit intent multiplies tolerance (slim garments are judged more tightly).
+    fit_intent_tol_multiplier: dict = field(
+        default_factory=lambda: {"slim": 0.9, "regular": 1.0, "relaxed": 1.1})
+
     def poms_for(self, category):
         return self.category_poms.get(category)
 

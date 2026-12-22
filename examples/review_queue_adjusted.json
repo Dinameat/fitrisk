@@ -1,0 +1,278 @@
+{
+  "config_fingerprint": "5f7a09981165",
+  "adjustments_enabled": true,
+  "results": [
+    {
+      "key": "SYN-SWT-03/L",
+      "style_id": "SYN-SWT-03",
+      "size": "L",
+      "score": 4.83,
+      "status": "flag_for_human_review",
+      "confidence": "higher",
+      "confidence_reason": "all measurement checks and permissioned feedback were evaluable",
+      "drivers": [
+        {
+          "rule": "measured_grade_nonmonotonic",
+          "pom": "length",
+          "points": 1.5,
+          "detail": "measured 67.9 cm is not larger than M (68.4 cm)"
+        },
+        {
+          "rule": "out_of_tolerance",
+          "pom": "length",
+          "points": 3.33,
+          "detail": "measured 67.9 vs spec 70.0 (-2.1 cm) exceeds \u00b10.90 cm adjusted tolerance (1 cm base, slim fit x0.9) (2.3x)"
+        }
+      ],
+      "data_issues": [],
+      "feedback_used": true,
+      "illustrative_label": "review",
+      "score_meaning": "review priority points; not a probability"
+    },
+    {
+      "key": "SYN-TEE-01/L",
+      "style_id": "SYN-TEE-01",
+      "size": "L",
+      "score": 3.95,
+      "status": "flag_for_human_review",
+      "confidence": "higher",
+      "confidence_reason": "all measurement checks and permissioned feedback were evaluable",
+      "drivers": [
+        {
+          "rule": "out_of_tolerance",
+          "pom": "chest",
+          "points": 2.45,
+          "detail": "measured 55.6 vs spec 54.0 (+1.6 cm) exceeds \u00b11.10 cm adjusted tolerance (1 cm base, stretch 5% x1.10) (1.5x)"
+        },
+        {
+          "rule": "feedback_skew",
+          "pom": "overall",
+          "points": 1.5,
+          "detail": "19 of 48 permissioned responses (40%) say too large"
+        }
+      ],
+      "data_issues": [],
+      "feedback_used": true,
+      "illustrative_label": "review",
+      "score_meaning": "review priority points; not a probability"
+    },
+    {
+      "key": "SYN-OVR-02/XL",
+      "style_id": "SYN-OVR-02",
+      "size": "XL",
+      "score": 2.64,
+      "status": "flag_for_human_review",
+      "confidence": "medium",
+      "confidence_reason": "all measurement checks evaluable; no usable feedback",
+      "drivers": [
+        {
+          "rule": "out_of_tolerance",
+          "pom": "length",
+          "points": 2.64,
+          "detail": "measured 81.8 vs spec 80.0 (+1.8 cm) exceeds \u00b11.10 cm adjusted tolerance (1 cm base, relaxed fit x1.1) (1.6x)"
+        }
+      ],
+      "data_issues": [
+        {
+          "field": "feedback_permission",
+          "issue": "'unknown': feedback excluded",
+          "blocks": "feedback check"
+        }
+      ],
+      "feedback_used": false,
+      "illustrative_label": "review",
+      "score_meaning": "review priority points; not a probability"
+    },
+    {
+      "key": "SYN-OVR-02/L",
+      "style_id": "SYN-OVR-02",
+      "size": "L",
+      "score": 1.5,
+      "status": "data_incomplete_review_inputs",
+      "confidence": "low",
+      "confidence_reason": "1 point(s) of measure could not be checked",
+      "drivers": [
+        {
+          "rule": "spec_grade_inconsistent",
+          "pom": "chest",
+          "points": 1.5,
+          "detail": "spec step from M is +4.5 cm; declared grade is +3.0 cm"
+        }
+      ],
+      "data_issues": [
+        {
+          "field": "sleeve_measured",
+          "issue": "missing",
+          "blocks": "tolerance check"
+        },
+        {
+          "field": "feedback_permission",
+          "issue": "'unknown': feedback excluded",
+          "blocks": "feedback check"
+        }
+      ],
+      "feedback_used": false,
+      "illustrative_label": "review",
+      "score_meaning": "review priority points; not a probability"
+    },
+    {
+      "key": "SYN-SWT-03/S",
+      "style_id": "SYN-SWT-03",
+      "size": "S",
+      "score": 1.5,
+      "status": "signals_below_flag_threshold",
+      "confidence": "higher",
+      "confidence_reason": "all measurement checks and permissioned feedback were evaluable",
+      "drivers": [
+        {
+          "rule": "feedback_skew",
+          "pom": "overall",
+          "points": 1.5,
+          "detail": "12 of 30 permissioned responses (40%) say too small"
+        }
+      ],
+      "data_issues": [],
+      "feedback_used": true,
+      "illustrative_label": "review",
+      "score_meaning": "review priority points; not a probability"
+    },
+    {
+      "key": "SYN-OVR-02/M",
+      "style_id": "SYN-OVR-02",
+      "size": "M",
+      "score": 0,
+      "status": "no_rule_triggered",
+      "confidence": "medium",
+      "confidence_reason": "all measurement checks evaluable; no usable feedback",
+      "drivers": [],
+      "data_issues": [
+        {
+          "field": "feedback_permission",
+          "issue": "'unknown': feedback excluded",
+          "blocks": "feedback check"
+        }
+      ],
+      "feedback_used": false,
+      "illustrative_label": "no_concern",
+      "score_meaning": "review priority points; not a probability"
+    },
+    {
+      "key": "SYN-OVR-02/S",
+      "style_id": "SYN-OVR-02",
+      "size": "S",
+      "score": 0,
+      "status": "no_rule_triggered",
+      "confidence": "medium",
+      "confidence_reason": "all measurement checks evaluable; no usable feedback",
+      "drivers": [],
+      "data_issues": [
+        {
+          "field": "feedback_permission",
+          "issue": "'unknown': feedback excluded",
+          "blocks": "feedback check"
+        }
+      ],
+      "feedback_used": false,
+      "illustrative_label": "no_concern",
+      "score_meaning": "review priority points; not a probability"
+    },
+    {
+      "key": "SYN-SWT-03/M",
+      "style_id": "SYN-SWT-03",
+      "size": "M",
+      "score": 0,
+      "status": "data_incomplete_review_inputs",
+      "confidence": "low",
+      "confidence_reason": "1 point(s) of measure could not be checked",
+      "drivers": [],
+      "data_issues": [
+        {
+          "field": "chest_tol",
+          "issue": "missing",
+          "blocks": "tolerance check"
+        }
+      ],
+      "feedback_used": true,
+      "illustrative_label": "no_concern",
+      "score_meaning": "review priority points; not a probability"
+    },
+    {
+      "key": "SYN-SWT-03/XL",
+      "style_id": "SYN-SWT-03",
+      "size": "XL",
+      "score": 0,
+      "status": "no_rule_triggered",
+      "confidence": "medium",
+      "confidence_reason": "all measurement checks evaluable; no usable feedback",
+      "drivers": [],
+      "data_issues": [
+        {
+          "field": "feedback_*",
+          "issue": "inconsistent counts (too_small 7 + too_large 6 > n 10)",
+          "blocks": "feedback check"
+        }
+      ],
+      "feedback_used": false,
+      "illustrative_label": "no_concern",
+      "score_meaning": "review priority points; not a probability"
+    },
+    {
+      "key": "SYN-TEE-01/M",
+      "style_id": "SYN-TEE-01",
+      "size": "M",
+      "score": 0,
+      "status": "no_rule_triggered",
+      "confidence": "higher",
+      "confidence_reason": "all measurement checks and permissioned feedback were evaluable",
+      "drivers": [],
+      "data_issues": [],
+      "feedback_used": true,
+      "illustrative_label": "no_concern",
+      "score_meaning": "review priority points; not a probability"
+    },
+    {
+      "key": "SYN-TEE-01/S",
+      "style_id": "SYN-TEE-01",
+      "size": "S",
+      "score": 0,
+      "status": "no_rule_triggered",
+      "confidence": "higher",
+      "confidence_reason": "all measurement checks and permissioned feedback were evaluable",
+      "drivers": [],
+      "data_issues": [],
+      "feedback_used": true,
+      "illustrative_label": "no_concern",
+      "score_meaning": "review priority points; not a probability"
+    },
+    {
+      "key": "SYN-TEE-01/XL",
+      "style_id": "SYN-TEE-01",
+      "size": "XL",
+      "score": 0,
+      "status": "no_rule_triggered",
+      "confidence": "medium",
+      "confidence_reason": "all measurement checks evaluable; no usable feedback",
+      "drivers": [],
+      "data_issues": [
+        {
+          "field": "feedback_n",
+          "issue": "only 12 responses (< 30); not scored",
+          "blocks": "feedback check"
+        }
+      ],
+      "feedback_used": false,
+      "illustrative_label": "no_concern",
+      "score_meaning": "review priority points; not a probability"
+    }
+  ],
+  "sensitivity": [
+    {
+      "param": "feedback_min_n",
+      "from_value": 30,
+      "to_value": 33,
+      "row": "SYN-SWT-03/S",
+      "status_before": "signals_below_flag_threshold",
+      "status_after": "no_rule_triggered"
+    }
+  ]
+}

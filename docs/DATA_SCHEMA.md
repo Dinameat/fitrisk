@@ -3,10 +3,11 @@
 | Column | Type | Notes |
 |---|---|---|
 | style_id, style_name | text | demo IDs start with `SYN-` |
-| category, fit_intent | text | loaded, not yet used by rules |
+| category | text | selects the measurement set |
+| fit_intent | text | slim, regular, relaxed; used only when adjustments are on |
 | size | text | e.g. S, M, L, XL |
 | size_rank | int | order within a style; must be unique per style |
-| fabric_stretch_pct | number | loaded, not yet used |
+| fabric_stretch_pct | number | used only when adjustments are on |
 | `{pom}_spec_cm` | number | brand spec. Any `{pom}_spec_cm` column declares a point of measure, which must also have the three columns below |
 | `{pom}_measured_cm` | number | measured sample |
 | `{pom}_tol_cm` | number > 0 | brand tolerance (±) |

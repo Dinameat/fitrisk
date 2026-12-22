@@ -16,8 +16,12 @@ STATUS_TEXT = {
 }
 
 
-def to_markdown(results) -> str:
-    out = [HEADER, "| Row | Status | Score | Evidence coverage |", "|---|---|---|---|"]
+def to_markdown(results, config_fingerprint=None, adjustments_enabled=False) -> str:
+    out = [HEADER]
+    if config_fingerprint:
+        out.append(f"Config fingerprint `{config_fingerprint}`; tolerance adjustments "
+                   f"{'ON (stretch and fit intent; shown in each driver)' if adjustments_enabled else 'off'}.\n")
+    out += ["| Row | Status | Score | Evidence coverage |", "|---|---|---|---|"]
     for a in results:
         out.append(f"| {a.key} | {STATUS_TEXT[a.status]} | {a.score:g} | {a.confidence} |")
     out.append("")
