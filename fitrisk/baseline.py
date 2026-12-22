@@ -9,6 +9,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field, asdict
 
 from .config import DEFAULT_CONFIG, BaselineConfig
+from .rules import run_rule
 
 FLAG = "flag_for_human_review"
 DATA = "data_incomplete_review_inputs"
@@ -145,8 +146,10 @@ def _check_grading(rows_by_style, cfg, out_drivers, out_issues):
                             out_drivers[cur.key].append(Driver(
                                 "spec_grade_inconsistent", pom, cfg.grade_points,
                                 f"spec step from {prev.size} is {step:+.1f} cm; declared grade is {c['grade']:+.1f} cm"))
-                # Rule 3: measured grading monotonic
-                if p["measured"] is not None and c["measured"] is not None:
+                # Rule 3: measured grading monotonic, only where the spec itself grows
+                # (a POM graded at 0, like a fixed inseam, is allowed to stay flat).
+                spec_grows = p["spec"] is not None and c["spec"] is not None and c["spec"] > p["spec"]
+                if spec_grows and p["measured"] is not None and c["measured"] is not None:
                     if c["measured"] <= p["measured"]:
                         out_drivers[cur.key].append(Driver(
                             "measured_grade_nonmonotonic", pom, cfg.nonmonotonic_points,
@@ -222,6 +225,9 @@ def assess(rows, cfg: BaselineConfig = DEFAULT_CONFIG):
                                      "nothing (ignored)"))
         evaluable = sum(_check_pom(r, p, cfg, d, iss) for p in poms)
         fb_used = _check_feedback(r, cfg, d, iss)
+        for name in cfg.extra_rules:
+            for pom, pts, detail in run_rule(name, r, cfg):
+                d.append(Driver(f"custom:{name}", pom, round(pts, 2), detail))
         score = round(sum(x.points for x in d), 2)
         conf, reason = _confidence(evaluable, len(poms), iss, fb_used)
         blocking = any(i.blocks not in INFO_ONLY for i in iss)

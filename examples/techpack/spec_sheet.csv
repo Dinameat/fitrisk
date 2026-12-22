@@ -1,0 +1,5 @@
+style_id,style_name,category,fit_intent,fabric_stretch_pct,pom_description,tol_cm,grade_cm,S,M,L,XL
+SYN-PNT-04,Fictional Chino,bottom,regular,2,1/2 Waist,1.0,2.5,38,40.5,43,45.5
+SYN-PNT-04,Fictional Chino,bottom,regular,2,1/2 Hip,1.0,2.5,49,51.5,54,57.5
+SYN-PNT-04,Fictional Chino,bottom,regular,2,Inseam,1.0,0,81,81,81,81
+SYN-PNT-04,Fictional Chino,bottom,regular,2,Knee width,0.5,0.6,21,21.6,22.2,22.8

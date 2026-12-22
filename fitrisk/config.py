@@ -62,6 +62,9 @@ class BaselineConfig:
     fit_intent_tol_multiplier: dict = field(
         default_factory=lambda: {"slim": 0.9, "regular": 1.0, "relaxed": 1.1})
 
+    # v0.5 brand-specific extra rules, by registered name (see fitrisk/rules.py).
+    extra_rules: tuple = ()
+
     def poms_for(self, category):
         return self.category_poms.get(category)
 

@@ -54,6 +54,16 @@ Status key: done, in progress, planned, gated.
 
 **Exit:** a reviewer can work the full synthetic queue and every decision is attributable.
 
+## Phase 4b: Linter features (in progress, v0.5)
+**Goal:** make FitRisk the open, explainable linter for tech packs (see `docs/POSITIONING.md`).
+- Generic tech-pack size-chart importer with a POM alias table; unknown POMs reported, grades
+  never derived from the spec itself
+- Supplier comparison: out-of-tolerance counts and systematic bias per factory, no ranking
+- Brand plugin rules with validated output, included in the config fingerprint
+- Next: CAD/PLM export adapters, but only once real sample exports are available to test against
+
+**Exit:** each feature runs end to end on fictional example files and is covered by tests.
+
 ## Phase 5: Data governance readiness (gated; drafts ready)
 **Goal:** be able to accept real data responsibly before touching any.
 - Data intake checklist: brand authorization for specs and measurements, documented lawful

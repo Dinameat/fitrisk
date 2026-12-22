@@ -1,0 +1,5 @@
+style_id,style_name,category,fit_intent,size,size_rank,fabric_stretch_pct,hip_spec_cm,hip_measured_cm,hip_tol_cm,hip_grade_cm,inseam_spec_cm,inseam_measured_cm,inseam_tol_cm,inseam_grade_cm,waist_spec_cm,waist_measured_cm,waist_tol_cm,waist_grade_cm,feedback_n,feedback_too_small,feedback_too_large,feedback_permission,illustrative_label,source_note
+SYN-PNT-04,Fictional Chino,bottom,regular,S,1,2,49,49.1,1,,81,81.2,1,,38,38.2,1,,,,,unknown,,FICTIONAL - example tech-pack sheet
+SYN-PNT-04,Fictional Chino,bottom,regular,M,2,2,51.5,51.6,1,2.5,81,80.9,1,0,40.5,40.4,1,2.5,,,,unknown,,FICTIONAL - example tech-pack sheet
+SYN-PNT-04,Fictional Chino,bottom,regular,L,3,2,54,54.2,1,2.5,81,81.1,1,0,43,44.6,1,2.5,,,,unknown,,FICTIONAL - example tech-pack sheet
+SYN-PNT-04,Fictional Chino,bottom,regular,XL,4,2,57.5,57.4,1,2.5,81,,1,0,45.5,45.6,1,2.5,,,,unknown,,FICTIONAL - example tech-pack sheet
