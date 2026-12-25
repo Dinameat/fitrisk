@@ -1,5 +1,9 @@
 # FitRisk (v1.0.0a1 demo, educational concept)
 
+**Created by Dina Torabi** — GitHub: [@Dinameat](https://github.com/Dinameat)
+
+> **Attribution:** This project was designed and built by Dina Torabi. If you reuse or adapt the code, please keep this credit and link back to [@Dinameat/fitrisk](https://github.com/Dinameat/fitrisk). Released under the [MIT License](LICENSE).
+
 **An open, explainable fit-risk linter for apparel tech packs.** See `docs/POSITIONING.md`.
 
 FitRisk is a narrowly scoped **B2B review assistant** for apparel product teams. It reads
@@ -105,3 +109,7 @@ docs/                          scope, method, schema, limitations, roadmap, revi
 
 Virtual try-on, consumer size advice, automatic pattern correction, production sign-off,
 and any use of publicly downloadable third-party datasets as FitRisk inputs.
+
+## Author & License
+
+Created by **Dina Torabi** ([@Dinameat](https://github.com/Dinameat)). Licensed under the [MIT License](LICENSE) — you may use and adapt it, including commercially, as long as the copyright notice and credit to Dina Torabi are kept.

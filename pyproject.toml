@@ -6,6 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "fitrisk"
 version = "1.0.0a1"
 description = "Explainable fit-risk review linter for apparel tech packs (synthetic demo; human review is the decision point)"
+authors = [{ name = "Dina Torabi" }]
+license = { file = "LICENSE" }
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
