@@ -1,6 +1,8 @@
 """Usage:
   python -m fitrisk.cli data/synthetic_fit_specs.csv [--config brand.json]
          [--sensitivity] [--json out.json] [--md out.md]
+Author: Dina Torabi (https://github.com/Dinameat)
+Copyright (c) 2026 Dina Torabi. Licensed under GPL-3.0-or-later (see LICENSE).
 """
 import argparse
 import hashlib
